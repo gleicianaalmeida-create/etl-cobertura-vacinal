@@ -1,0 +1,28 @@
+[project]
+name = "etl-cobertura-vacinal"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Gleiciana Almeida",email = "gleicianaaparecida@gmail.com"}
+]
+requires-python = "^3.15"
+dependencies = [
+    "pandas (>=3.1.2,<4.0.0)",
+    "requests (>=2.34.2,<3.0.0)",
+    "sqlalchemy (>=2.1.10,<3.0.0)",
+    "psycopg2-binary (>=2.9.13,<3.0.0)",
+    "pydantic-settings (>=2.16.4,<3.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.2.0,<10.0.0)",
+    "pytest-cov (>=7.1.0,<8.0.0)",
+    "ruff (>=0.17.6,<0.18.0)",
+    "taskipy (>=1.14.1,<2.0.0)"
+]
