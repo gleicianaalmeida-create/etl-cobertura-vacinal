@@ -1,4 +1,5 @@
 import logging
+import sys
 
 from pandas import DataFrame
 
@@ -37,7 +38,12 @@ def main() -> None:
         level=logging.INFO,
         format="%(asctime)s | %(levelname)s | %(message)s",
     )
-    executar_pipeline()
+    try:
+        executar_pipeline()
+    except Exception:
+        logger.exception("Falha no pipeline ETL.")
+
+        sys.exit(1)
 
 
 if __name__ == "__main__":
