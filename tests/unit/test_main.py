@@ -3,24 +3,30 @@ from unittest.mock import MagicMock
 import pytest
 
 from etl_cobertura_vacinal import main as modulo
+from etl_cobertura_vacinal.config import Settings
 
 
 def test_executar_pipeline_chama_etapas_em_ordem(monkeypatch):
+    config = Settings(_env_file=None)
     dados_brutos = MagicMock(name="brutos")
-    dados_transformados = MagicMock(name="transformados")
+    modelo = MagicMock(name="modelo")
+    engine = MagicMock(name="engine")
     carregar = MagicMock()
 
-    monkeypatch.setattr(modulo, "extrair_dados", lambda: dados_brutos)
+    monkeypatch.setattr(
+        modulo, "extrair_dados", lambda cfg: dados_brutos if cfg is config else None
+    )
     monkeypatch.setattr(
         modulo,
         "transformar_dados",
-        lambda dados: dados_transformados if dados is dados_brutos else None,
+        lambda dados: modelo if dados is dados_brutos else None,
     )
+    monkeypatch.setattr(modulo, "criar_engine", lambda cfg: engine)
     monkeypatch.setattr(modulo, "carregar_dados", carregar)
 
-    modulo.executar_pipeline()
+    modulo.executar_pipeline(config)
 
-    carregar.assert_called_once_with(dados_transformados)
+    carregar.assert_called_once_with(modelo, engine)
 
 
 def test_main_sai_com_codigo_1_e_loga_erro_em_falha(monkeypatch, caplog):

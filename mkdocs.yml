@@ -8,5 +8,17 @@ theme:
     primary: teal
     accent: cyan
 
+markdown_extensions:
+  - admonition
+  - tables
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
 nav:
   - Início: index.md
+  - Instalação e uso: instalacao.md
+  - Arquitetura: arquitetura.md
+  - Modelo de dados: modelo-dados.md
