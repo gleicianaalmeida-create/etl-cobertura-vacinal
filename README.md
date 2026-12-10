@@ -57,7 +57,7 @@ erDiagram
 O código segue o **src layout**, separando o pacote do pipeline dos testes e das configurações.
 
 ```text
-cobertura_vacinal/
+etl-cobertura_vacinal/
 ├── src/
 │   └── etl_cobertura_vacinal/   # Código-fonte do pipeline (config, extract, transform, load, main)
 ├── tests/                       # Testes unitários
@@ -71,8 +71,8 @@ cobertura_vacinal/
 Pré-requisitos: Python 3.14+ e [Poetry](https://python-poetry.org/) instalados.
 
 ```bash
-git clone https://github.com/gleicianaalmeida-create/cobertura_vacinal.git
-cd cobertura_vacinal
+git clone https://github.com/gleicianaalmeida-create/etl-cobertura_vacinal.git
+cd etl-cobertura_vacinal
 poetry install
 ```
 
