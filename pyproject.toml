@@ -1,11 +1,11 @@
 [project]
 name = "etl-cobertura-vacinal"
 version = "0.1.0"
-description = ""
+description = "cobertura vacinal"
 authors = [
     {name = "Gleiciana Almeida",email = "gleicianaaparecida@gmail.com"}
 ]
-requires-python = "^3.15"
+requires-python = ">=3.14.2,<4.0"
 dependencies = [
     "pandas (>=3.1.2,<4.0.0)",
     "requests (>=2.34.2,<3.0.0)",
@@ -24,5 +24,20 @@ dev = [
     "pytest (>=9.2.0,<10.0.0)",
     "pytest-cov (>=7.1.0,<8.0.0)",
     "ruff (>=0.17.6,<0.18.0)",
-    "taskipy (>=1.14.1,<2.0.0)"
+    "taskipy (>=1.14.1,<2.0.0)",
+    "mkdocs-material (>=9.8.2,<10.0.0)"
 ]
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.taskipy.tasks]
+lint = "ruff check . && ruff format --check ."
+format = "ruff check --fix . && ruff format ."
+test = "pytest --cov=etl_cobertura_vacinal -vv"

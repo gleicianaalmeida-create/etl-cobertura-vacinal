@@ -1,0 +1,24 @@
+site_name: ETL Cobertura Vacinal (Brasil)
+site_description: Pipeline de Engenharia de Dados para análise histórica da cobertura vacinal no Brasil (PNI/DATASUS).
+theme:
+  name: material
+  language: pt
+  palette:
+    scheme: slate
+    primary: teal
+    accent: cyan
+
+markdown_extensions:
+  - admonition
+  - tables
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Início: index.md
+  - Instalação e uso: instalacao.md
+  - Arquitetura: arquitetura.md
+  - Modelo de dados: modelo-dados.md
