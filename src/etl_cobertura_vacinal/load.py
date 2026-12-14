@@ -91,8 +91,13 @@ def fato_com_chaves_naturais(modelo: ModeloEstrela) -> DataFrame:
         )
     )
     return fato[
-        ["ano", "sigla_uf", "codigo_imunobiologico", "cobertura_percentual",
-         "doses_aplicadas"]
+        [
+            "ano",
+            "sigla_uf",
+            "codigo_imunobiologico",
+            "cobertura_percentual",
+            "doses_aplicadas",
+        ]
     ].rename(columns={"codigo_imunobiologico": "codigo_imuno"})
 
 
@@ -114,8 +119,13 @@ def ligar_fato_aos_ids(
             "dimensões do banco."
         )
     return ligada[
-        ["id_tempo", "id_localidade", "id_vacina", "cobertura_percentual",
-         "doses_aplicadas"]
+        [
+            "id_tempo",
+            "id_localidade",
+            "id_vacina",
+            "cobertura_percentual",
+            "doses_aplicadas",
+        ]
     ].rename(columns={"cobertura_percentual": "cobertura_vacinal_pct"})
 
 

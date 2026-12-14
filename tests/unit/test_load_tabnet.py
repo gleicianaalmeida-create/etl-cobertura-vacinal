@@ -22,9 +22,7 @@ def modelo():
             "ano": pd.Series([2021, 2022, 2021], dtype="int64"),
             "sigla_uf": pd.Series(["RO", "RO", "SP"], dtype="string"),
             "codigo_vacina": pd.Series(["BCG", "BCG", "HEPB"], dtype="string"),
-            "cobertura_percentual": pd.Series(
-                [72.99, 102.79, 68.76], dtype="Float64"
-            ),
+            "cobertura_percentual": pd.Series([72.99, 102.79, 68.76], dtype="Float64"),
         }
     )
     return transformar_tabnet(coberturas)
@@ -92,9 +90,7 @@ def test_ligar_fato_aos_ids_usa_ids_do_banco(modelo, ids_banco):
         "cobertura_vacinal_pct",
         "doses_aplicadas",
     ]
-    chaves = sorted(
-        zip(fato["id_tempo"], fato["id_localidade"], fato["id_vacina"])
-    )
+    chaves = sorted(zip(fato["id_tempo"], fato["id_localidade"], fato["id_vacina"]))
     assert chaves == [(10, 7, 3), (10, 8, 4), (20, 7, 3)]
 
 
@@ -171,9 +167,7 @@ def test_carregar_tabnet_grava_dimensoes_e_fato(modelo, carga_simulada):
     fato = gravadas["fato_cobertura_vacinal"]
     assert len(fato) == 3
     assert set(fato["id_tempo"]) == {10, 20}
-    assert fato["cobertura_vacinal_pct"].sum() == pytest.approx(
-        72.99 + 102.79 + 68.76
-    )
+    assert fato["cobertura_vacinal_pct"].sum() == pytest.approx(72.99 + 102.79 + 68.76)
 
 
 def test_carregar_tabnet_propaga_falha_dentro_da_transacao(modelo, monkeypatch):
