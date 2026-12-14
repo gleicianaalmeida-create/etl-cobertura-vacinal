@@ -173,6 +173,7 @@ poesia.toml
 
 # áspero
 .ruff_cache/
+.coverage
 
 # Arquivos de configuração LSP
 pyrightconfig.json
@@ -197,3 +198,7 @@ pyrightconfig.json
 .ionídeo
 
 # Fim de https://www.toptal.com/developers/gitignore/api/python,dbeaver,visualstudiocode
+
+# Dados brutos (mantém apenas a estrutura da pasta)
+data/raw/*
+!data/raw/.gitkeep

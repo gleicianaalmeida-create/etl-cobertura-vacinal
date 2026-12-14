@@ -16,7 +16,7 @@ def executar_pipeline(config: Settings | None = None) -> None:
 
     dados_brutos = extrair_dados(config)
     modelo = transformar_dados(dados_brutos)
-    carregar_dados(modelo, criar_engine(config))
+    carregar_dados(modelo, criar_engine(config), schema=config.db_schema)
 
     logger.info("Pipeline finalizado com sucesso.")
 

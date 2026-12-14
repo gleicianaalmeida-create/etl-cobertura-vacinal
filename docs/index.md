@@ -9,7 +9,7 @@ Documentação técnica do pipeline de extração, transformação e carga (ETL)
 
 - **Extração:** coleta de dados públicos de doses aplicadas e cobertura vacinal por UF e ano.
 - **Transformação:** padronização de siglas de estados, regiões, códigos de imunobiológicos e tratamento de nulos com `pandas`.
-- **Carga:** persistência no banco `vacinacao_db`, no modelo dimensional (`dim_tempo`, `dim_localidade`, `dim_vacina` e `fato_cobertura_vacinal`).
+- **Carga:** persistência no banco `cobertura_vacinal` (schema `dw`), no modelo dimensional (`dim_tempo`, `dim_localidade`, `dim_vacina` e `fato_cobertura_vacinal`).
 
 ## Navegação
 

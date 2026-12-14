@@ -14,9 +14,10 @@ class Settings(BaseSettings):
 
     db_host: str = "localhost"
     db_port: int = 5432
-    db_name: str = "vacinacao_db"
+    db_name: str = "cobertura_vacinal"
     db_user: str = "postgres"
     db_password: str = ""
+    db_schema: str = "dw"
 
     api_url_base: str = (
         "https://apidadosabertos.saude.gov.br/vacinacao/doses-aplicadas-pni-{ano}"
