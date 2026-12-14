@@ -15,7 +15,7 @@ jobs:
     steps:
       # 1. Baixa o código do repositório para a máquina do GitHub
       - name: Baixar o código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       # 2. Instala o Poetry (gerenciador de dependências do projeto)
       - name: Instalar o Poetry
@@ -23,7 +23,7 @@ jobs:
 
       # 3. Instala o Python, com cache das dependências do Poetry
       - name: Instalar o Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.14"
           cache: poetry
