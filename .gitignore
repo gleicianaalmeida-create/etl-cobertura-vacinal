@@ -173,6 +173,7 @@ poesia.toml
 
 # áspero
 .ruff_cache/
+.coverage
 
 # Arquivos de configuração LSP
 pyrightconfig.json
