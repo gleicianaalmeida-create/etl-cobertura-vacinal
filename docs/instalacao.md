@@ -24,9 +24,10 @@ cp .env.example .env
 |---|---|---|
 | `DB_HOST` | Endereço do servidor PostgreSQL | `localhost` |
 | `DB_PORT` | Porta do PostgreSQL | `5432` |
-| `DB_NAME` | Nome do banco de dados | `vacinacao_db` |
+| `DB_NAME` | Nome do banco de dados | `cobertura_vacinal` |
 | `DB_USER` | Usuário do banco | `postgres` |
 | `DB_PASSWORD` | Senha do usuário | — |
+| `DB_SCHEMA` | Schema onde as tabelas são gravadas (criado se não existir) | `dw` (padrão) |
 | `ANOS` | Anos a extrair, em formato JSON | `[2023, 2024]` (padrão: `[2024]`) |
 | `API_MAX_PAGINAS` | Páginas de 1000 registros por ano | `10` (padrão) |
 | `API_TAMANHO_PAGINA` | Registros por página (máximo 1000) | `1000` (padrão) |

@@ -26,7 +26,7 @@ def test_executar_pipeline_chama_etapas_em_ordem(monkeypatch):
 
     modulo.executar_pipeline(config)
 
-    carregar.assert_called_once_with(modelo, engine)
+    carregar.assert_called_once_with(modelo, engine, schema="dw")
 
 
 def test_main_sai_com_codigo_1_e_loga_erro_em_falha(monkeypatch, caplog):

@@ -7,7 +7,8 @@ from etl_cobertura_vacinal.config import Settings
 def test_valores_padrao():
     config = Settings(_env_file=None)
 
-    assert config.db_name == "vacinacao_db"
+    assert config.db_name == "cobertura_vacinal"
+    assert config.db_schema == "dw"
     assert config.anos == [2024]
     assert config.api_tamanho_pagina == 1000
 

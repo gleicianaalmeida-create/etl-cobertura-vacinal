@@ -4,6 +4,7 @@ import pandas as pd
 import pytest
 from pandas import DataFrame
 from sqlalchemy import create_engine
+from sqlalchemy.schema import CreateSchema
 
 from etl_cobertura_vacinal.config import Settings
 from etl_cobertura_vacinal.load import carregar_dados, criar_engine
@@ -45,7 +46,7 @@ def test_criar_engine_usa_postgresql():
     engine = criar_engine(Settings(_env_file=None))
 
     assert engine.url.drivername == "postgresql+psycopg2"
-    assert engine.url.database == "vacinacao_db"
+    assert engine.url.database == "cobertura_vacinal"
 
 
 def test_carregar_dados_grava_todas_as_tabelas(modelo, sqlite):
@@ -67,6 +68,25 @@ def test_carregar_dados_substitui_carga_anterior(modelo, sqlite):
     carregar_dados(modelo, engine)
 
     assert len(pd.read_sql_table("dim_tempo", engine)) == 1
+
+
+def test_carregar_dados_cria_schema_e_grava_nele(modelo, monkeypatch):
+    # O SQLite não tem CREATE SCHEMA, então a conexão é simulada.
+    engine = MagicMock()
+    conexao = engine.begin.return_value.__enter__.return_value
+    chamadas_to_sql = []
+    for nome, tabela in modelo.tabelas().items():
+        espiao = MagicMock()
+        monkeypatch.setattr(tabela, "to_sql", espiao)
+        chamadas_to_sql.append(espiao)
+
+    carregar_dados(modelo, engine, schema="dw")
+
+    instrucao = conexao.execute.call_args.args[0]
+    assert isinstance(instrucao, CreateSchema)
+    assert instrucao.element == "dw"
+    for espiao in chamadas_to_sql:
+        assert espiao.call_args.kwargs["schema"] == "dw"
 
 
 def test_carregar_dados_nao_grava_nada_se_falhar(modelo, monkeypatch, sqlite):
